@@ -15,11 +15,11 @@
     "release": "bumpp && gh release create v$(node -p \"require('./package.json').version\") --generate-notes"
   },
   "dependencies": {
-    "hono": "4.13.26"
+    "hono": "5.0.3"
   },
   "devDependencies": {
-    "bumpp": "12.2.0",
-    "typescript": "5.9.3",
+    "bumpp": "12.3.0",
+    "typescript": "7.0.2",
     "wrangler": "4.177.0"
   },
   "engines": {
