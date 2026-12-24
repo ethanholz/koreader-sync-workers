@@ -21,7 +21,7 @@ jobs:
             if (!id) { console.error("D1_DATABASE_ID missing"); process.exit(1); }
             fs.writeFileSync(
               "wrangler.jsonc",
-              fs.readFileSync("wrangler.template.jsonc", "utf8")
+              fs.readFileSync("wrangler.jsonc", "utf8")
                 .replaceAll("__D1_DATABASE_ID__", id)
             );
           '
