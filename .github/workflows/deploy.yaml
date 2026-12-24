@@ -1,0 +1,41 @@
+name: deploy
+on:
+  push:
+    branches: [main]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+      - run: npm ci
+
+      - name: Render wrangler.jsonc
+        env:
+          D1_DATABASE_ID: ${{ secrets.D1_DATABASE_ID }}
+        run: |
+          node -e '
+            const fs = require("fs");
+            const id = process.env.D1_DATABASE_ID;
+            if (!id) { console.error("D1_DATABASE_ID missing"); process.exit(1); }
+            fs.writeFileSync(
+              "wrangler.jsonc",
+              fs.readFileSync("wrangler.template.jsonc", "utf8")
+                .replaceAll("__D1_DATABASE_ID__", id)
+            );
+          '
+
+      - name: Apply D1 migrations
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: d1 migrations apply DB --remote
+
+      - name: Deploy
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: deploy

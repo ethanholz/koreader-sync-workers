@@ -10,7 +10,7 @@
     {
       "binding": "DB",
       "database_name": "koreader-sync",
-      "database_id": "replace-with-d1-database-id",
+      "database_id": "__D1_DATABASE_ID__",
       "migrations_dir": "migrations"
     }
   ],
